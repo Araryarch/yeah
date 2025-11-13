@@ -40,7 +40,7 @@ export const deleteTodo = async (req: Request, res: Response) => {
     if (changes === 0) {
       return res.status(404).json(errorResponse("Todo tidak ditemukan", 404));
     }
-    res.json(successResponse(null, "Todo berhasil dihapus"));
+    res.json(successResponse(null, `Todo dengan id ${id} berhasil dihapus`));
   } catch (error) {
     res.status(500).json(errorResponse((error as Error).message));
   }

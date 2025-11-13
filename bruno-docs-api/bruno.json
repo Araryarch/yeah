@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "ExpressJs-API-Sqlite",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
