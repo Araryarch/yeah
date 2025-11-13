@@ -1,4 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/VHJQgA2e)
+
 # Express SQLite Todolist
 
 Buatlah sistem backend untuk API aplikasi todolist menggunakan Express.js dan SQLite3.
@@ -19,10 +20,10 @@ Implementasikan 3 endpoint API berikut:
 
 Tabel **todolist** memiliki struktur sebagai berikut:
 
-| Kolom | Tipe Data | Keterangan |
-|-------|-----------|------------|
-| id | INTEGER | Primary Key, Auto Increment |
-| deskripsi | TEXT | Deskripsi dari todolist |
+| Kolom     | Tipe Data | Keterangan                  |
+| --------- | --------- | --------------------------- |
+| id        | INTEGER   | Primary Key, Auto Increment |
+| deskripsi | TEXT      | Deskripsi dari todolist     |
 
 ## Struktur Project
 
@@ -50,19 +51,21 @@ express-sqlite-todolist/
 ### 1. Install Dependencies
 
 ```bash
-npm install
+bun install
 ```
 
 ### 2. Jalankan Server
 
 **Mode Development (dengan auto-reload):**
+
 ```bash
-npm run dev
+bun dev
 ```
 
 **Mode Production:**
+
 ```bash
-npm start
+bun start
 ```
 
 Server akan berjalan di `http://localhost:3000` (atau port yang kamu tentukan).
@@ -72,6 +75,7 @@ Server akan berjalan di `http://localhost:3000` (atau port yang kamu tentukan).
 ### 1. Setup Database (`src/config/database.js`)
 
 Tugas:
+
 - Import library `sqlite3`
 - Buat koneksi ke database SQLite
 - Buat file database di folder `database/` dengan nama `todolist.db`
@@ -79,15 +83,17 @@ Tugas:
 - Export koneksi database
 
 Hints:
+
 ```javascript
-const sqlite3 = require('sqlite3').verbose();
-const path = require('path');
+const sqlite3 = require("sqlite3").verbose();
+const path = require("path");
 // ...
 ```
 
 ### 2. Setup Model (`src/models/todolistModel.js`)
 
 Tugas:
+
 - Import koneksi database dari `config/database.js`
 - Buat fungsi untuk operasi database:
   - `getAllTodos()` - Mengambil semua data todolist
@@ -96,6 +102,7 @@ Tugas:
 - Export semua fungsi
 
 Hints:
+
 - Gunakan `db.all()` untuk SELECT
 - Gunakan `db.run()` untuk INSERT dan DELETE
 - Gunakan Promise atau callback untuk handle async operation
@@ -103,6 +110,7 @@ Hints:
 ### 3. Setup Controller (`src/controllers/todolistController.js`)
 
 Tugas:
+
 - Import fungsi-fungsi dari `todolistModel.js`
 - Buat controller functions:
   - `getTodos(req, res)` - Handle GET request
@@ -112,6 +120,7 @@ Tugas:
 - Handle error dengan proper HTTP status code
 
 Hints:
+
 ```javascript
 exports.getTodos = async (req, res) => {
   // Implementation here
@@ -121,6 +130,7 @@ exports.getTodos = async (req, res) => {
 ### 4. Setup Routes (`src/routes/todolistRoutes.js`)
 
 Tugas:
+
 - Import express Router
 - Import controller functions
 - Definisikan routes:
@@ -132,6 +142,7 @@ Tugas:
 ### 5. Setup Express App (`src/app.js`)
 
 Tugas:
+
 - Import express
 - Inisialisasi express app
 - Setup middleware:
@@ -143,6 +154,7 @@ Tugas:
 ### 6. Setup Server (`src/server.js`)
 
 Tugas:
+
 - Import app dari `app.js`
 - Tentukan PORT (default: 3000)
 - Jalankan server dengan `app.listen()`
@@ -153,11 +165,13 @@ Tugas:
 Gunakan Postman untuk testing:
 
 ### 1. Get All Todos
+
 ```bash
 GET http://localhost:3000/
 ```
 
 ### 2. Create Todo
+
 ```bash
 POST http://localhost:3000/
 Content-Type: application/json
@@ -168,14 +182,17 @@ Content-Type: application/json
 ```
 
 ### 3. Delete Todo
+
 ```bash
 DELETE http://localhost:3000/1
 ```
+
 (menghapus todo dengan id = 1)
 
 ## Expected Response Format
 
 ### GET /
+
 ```json
 {
   "success": true,
@@ -193,6 +210,7 @@ DELETE http://localhost:3000/1
 ```
 
 ### POST /
+
 ```json
 {
   "success": true,
@@ -205,6 +223,7 @@ DELETE http://localhost:3000/1
 ```
 
 ### DELETE /:id
+
 ```json
 {
   "success": true,
@@ -229,25 +248,31 @@ DELETE http://localhost:3000/1
 
 - **express** (^5.1.0): Web framework untuk Node.js
 - **sqlite3** (^5.1.7): SQLite database driver
-- **nodemon** (^3.1.11): Development tool untuk auto-reload server
+
+- **nodemon** (^3.1.11): Development tool untuk auto-reload server // unused
+- **bun hot reload**: hot reload on dev using `bun --hot`
 
 ## Troubleshooting
 
 ### Database tidak terbuat
+
 - Pastikan folder `database/` exists
 - Check permission untuk write file di folder tersebut
 
 ### Error: Cannot find module
-- Jalankan `npm install` terlebih dahulu
+
+- Jalankan `bun install` terlebih dahulu
 - Pastikan semua import path benar
 
 ### Server tidak bisa diakses
+
 - Check apakah PORT sudah benar
 - Pastikan tidak ada aplikasi lain yang menggunakan port yang sama
 
 ## Submission
 
 Pastikan projectmu memenuhi kriteria tersebut:
+
 1. Dapat berjalan tanpa error
 2. Semua endpoint berfungsi dengan baik
 3. Database terbuat otomatis saat server pertama kali dijalankan
@@ -258,7 +283,7 @@ Pastikan projectmu memenuhi kriteria tersebut:
 
 - [Express.js Documentation](https://expressjs.com/)
 - [SQLite3 npm Documentation](https://www.npmjs.com/package/sqlite3)
-- [Node.js Documentation](https://nodejs.org/docs/latest/api/)
+- [Bun.js Documentation](https://bun.sh/docs/)
 
 ---
 
