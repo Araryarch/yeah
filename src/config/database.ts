@@ -21,11 +21,22 @@ export const initDatabase = async () => {
     driver: sqlite3.Database,
   });
 
+  // TABEL TODO
   await db.exec(`
     CREATE TABLE IF NOT EXISTS todolist (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       deskripsi TEXT NOT NULL
-    )
+    );
+  `);
+
+  // TABEL USERS (AUTH)
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT UNIQUE NOT NULL,
+      password TEXT NOT NULL,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 
   console.log("✅ Database siap di:", dbPath);

@@ -1,19 +1,20 @@
 meta {
   name: Delete Todo By ID
   type: http
-  seq: 3
+  seq: 2
 }
 
 delete {
-  url: {{URL}}/:id
+  url: {{URL}}/api/v1/todo/:id
   body: none
   auth: inherit
 }
 
 params:path {
-  id: 
+  id: 1
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

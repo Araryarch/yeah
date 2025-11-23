@@ -3,8 +3,10 @@
 import { app, port } from "./app";
 import { initDatabase } from "./config/database";
 import todoRoutes from "./routes/todolistRoutes";
+import authRoutes from "./routes/authRoutes";
 
-app.use("/", todoRoutes);
+app.use("/api/v1/todo", todoRoutes);
+app.use("/api/v1/auth", authRoutes);
 
 initDatabase()
   .then(() => {
